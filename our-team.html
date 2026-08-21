@@ -1,4 +1,58 @@
-<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Meet Nexar Group's executive leadership and regional operations teams across Australia."><meta name="theme-color" content="#07182c"><title>Our Team | Nexar Group</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="site.css"></head><body data-theme="light"><div id="pageTop" class="page-top"></div><div class="progress"><span id="progressBar"></span></div>
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Meet Nexar Group's executive leadership and regional operations teams across Australia."><meta name="theme-color" content="#07182c"><title>Our Team | Nexar Group</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="site.css">
+<style>
+/* SA operations lifecycle */
+.sa-lifecycle-panel{padding-top:10px}
+.sa-lifecycle-shell{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:24px;align-items:start}
+.sa-coordinator-card{position:relative;overflow:hidden;padding:26px;border-radius:28px;background:linear-gradient(165deg,#0b2747 0%,#102f56 45%,#163f70 100%);color:#f3f8ff;box-shadow:0 28px 70px rgba(10,28,52,.18)}
+.sa-coordinator-card::before{content:'';position:absolute;inset:-20% auto auto -20%;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(98,189,255,.28),transparent 68%)}
+.sa-coordinator-card::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.08) 30%,transparent 46%);transform:translateX(-130%);animation:saSweep 9s linear infinite}
+@keyframes saSweep{to{transform:translateX(160%)}}
+.sa-coordinator-kicker{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9fd8ff}
+.sa-coordinator-head{display:flex;align-items:center;gap:16px;margin:18px 0}
+.sa-coordinator-avatar{width:82px;height:82px;border-radius:24px;display:grid;place-items:center;font:800 1.6rem/1 'Space Grotesk',sans-serif;background:linear-gradient(135deg,#84d0ff,#2d7ddf 60%,#123462);box-shadow:0 16px 34px rgba(0,0,0,.18)}
+.sa-coordinator-meta h3{margin:0;font-size:1.5rem;color:#fff}
+.sa-coordinator-meta p{margin:5px 0 0;color:rgba(243,248,255,.82)}
+.sa-coordinator-text{margin:0;color:rgba(243,248,255,.86);line-height:1.7}
+.sa-coordinator-points{display:grid;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.sa-coordinator-points li{padding:11px 13px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);font-weight:600}
+.sa-flow-stage{position:relative;padding:26px;border-radius:30px;background:linear-gradient(180deg,#ffffff 0%,#f5f9fe 100%);border:1px solid rgba(14,47,84,.08);box-shadow:0 22px 55px rgba(13,30,55,.08);overflow:hidden}
+.sa-flow-stage h3{margin:0 0 6px;font-size:1.3rem}
+.sa-flow-stage > p{margin:0 0 22px;color:#5c738d;max-width:820px;line-height:1.65}
+.sa-flow-track{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:20px 0 26px;align-items:stretch}
+.sa-flow-track::before{content:'';position:absolute;left:5%;right:5%;top:34px;height:3px;border-radius:999px;background:linear-gradient(90deg,rgba(98,189,255,.16),rgba(98,189,255,.62),rgba(98,189,255,.16))}
+.sa-flow-track::after{content:'';position:absolute;left:5%;top:29px;width:74px;height:14px;border-radius:999px;background:linear-gradient(90deg,rgba(127,212,255,0),rgba(127,212,255,.9),rgba(127,212,255,0));filter:blur(2px);animation:saPulse 4.8s linear infinite}
+@keyframes saPulse{0%{transform:translateX(0)}100%{transform:translateX(calc(90vw - 240px))}}
+.sa-flow-step{position:relative;padding-top:0;text-align:center}
+.sa-step-node{width:66px;height:66px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,#0e3663,#1e66b5);color:#fff;font:800 1rem/1 'Space Grotesk',sans-serif;box-shadow:0 14px 26px rgba(13,58,106,.18);border:4px solid rgba(255,255,255,.95);position:relative;z-index:2}
+.sa-step-node::after{content:'';position:absolute;inset:-10px;border-radius:28px;border:1px solid rgba(98,189,255,.24)}
+.sa-flow-step h4{margin:0 0 6px;font-size:1rem}
+.sa-flow-step p{margin:0;color:#648099;font-size:.91rem;line-height:1.55}
+.sa-team-node-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
+.sa-team-node{position:relative;padding:16px;border-radius:22px;background:#fff;border:1px solid rgba(13,30,55,.08);box-shadow:0 14px 34px rgba(13,30,55,.08);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;background-image:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(98,189,255,.18),transparent 36%)}
+.sa-team-node:hover,.sa-team-node:focus-visible{transform:translateY(-4px);box-shadow:0 20px 46px rgba(13,30,55,.14);border-color:rgba(49,130,206,.28)}
+.sa-team-top{display:flex;align-items:center;gap:12px}
+.sa-team-badge{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#e2f4ff,#9cd5ff 55%,#5ba7ef);font-weight:800;color:#0d365f;flex:0 0 auto}
+.sa-team-node h4{margin:0 0 2px;font-size:1rem}
+.sa-team-node p{margin:0;color:#68829b;font-size:.89rem}
+.sa-team-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:#166fc7;font-size:.84rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.sa-mobile-note{display:none;margin-top:10px;color:#6a8197;font-size:.9rem}
+@media (max-width:1080px){
+  .sa-lifecycle-shell{grid-template-columns:1fr}
+  .sa-team-node-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sa-flow-track{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}
+  .sa-flow-track::before,.sa-flow-track::after{display:none}
+}
+@media (max-width:760px){
+  .sa-flow-track{grid-template-columns:1fr;padding:0;gap:14px}
+  .sa-flow-step{text-align:left;padding-left:88px;min-height:78px}
+  .sa-step-node{position:absolute;left:0;top:0;margin:0}
+  .sa-team-node-grid{grid-template-columns:1fr 1fr}
+  .sa-mobile-note{display:block}
+}
+@media (max-width:560px){.sa-team-node-grid{grid-template-columns:1fr}}
+</style>
+
+</head><body data-theme="light"><div id="pageTop" class="page-top"></div><div class="progress"><span id="progressBar"></span></div>
 <header class="site-header"><div class="container nav-wrap">
 <a class="brand" href="index.html"><span class="brand-emblem"></span><span><b>NEXAR</b><small>GROUP</small></span></a>
 <div class="nav-actions"><nav class="primary-nav">
@@ -28,8 +82,48 @@
 <button class="team-state-btn team-state-photo" type="button" data-team-state="nsw" aria-expanded="false"><img class="state-card-image" src="assets/city-sydney.jpg" alt="Sydney, New South Wales"><span class="state-card-shade"></span><span class="state-code">NSW</span><span class="state-card-copy"><span class="state-name">New South Wales</span><small>Sydney operations</small><span class="state-view">View team <b aria-hidden="true">→</b></span></span></button>
 <button class="team-state-btn team-state-photo" type="button" data-team-state="qld" aria-expanded="false"><img class="state-card-image" src="assets/city-brisbane.jpg" alt="Brisbane, Queensland"><span class="state-card-shade"></span><span class="state-code">QLD</span><span class="state-card-copy"><span class="state-name">Queensland</span><small>Brisbane &amp; Gold Coast</small><span class="state-view">View team <b aria-hidden="true">→</b></span></span></button>
 </div>
-<div class="team-state-panel" data-team-panel="sa" hidden>
-<div class="sa-ops-layout"><article class="sa-ops-feature reveal"><span class="sa-ops-kicker">Operations Coordinator</span><div class="sa-ops-feature-head"><div class="sa-ops-avatar large">PH</div><div><h3>Paul Hornby</h3><p>Operations Coordinator</p></div></div><p>Coordinates local operational flow across South Australia, helping connect roster communication, team support, site updates and daily follow-through.</p><ul class="sa-ops-points"><li>Roster and site coordination</li><li>Team support and communication</li><li>Operational follow-through</li><li>Local point of contact</li></ul></article><div class="sa-ops-team"><article class="sa-member-card reveal"><div class="sa-ops-avatar">B</div><div><h3>Ben</h3><p>South Australia operations</p></div></article><article class="sa-member-card reveal"><div class="sa-ops-avatar">K</div><div><h3>Kayla</h3><p>South Australia operations</p></div></article><article class="sa-member-card reveal"><div class="sa-ops-avatar">ER</div><div><h3>Ellen Robson</h3><p>South Australia operations</p></div></article><article class="sa-member-card reveal"><div class="sa-ops-avatar">J</div><div><h3>Jackie</h3><p>South Australia operations</p></div></article><article class="sa-member-card reveal"><div class="sa-ops-avatar">K</div><div><h3>Kayla</h3><p>South Australia operations</p></div></article><article class="sa-member-card reveal"><div class="sa-ops-avatar">L</div><div><h3>Liam</h3><p>South Australia operations</p></div></article></div></div>
+<div class="team-state-panel sa-lifecycle-panel" data-team-panel="sa" hidden>
+<div class="sa-lifecycle-shell">
+  <article class="sa-coordinator-card reveal">
+    <span class="sa-coordinator-kicker">Operations Coordinator</span>
+    <div class="sa-coordinator-head">
+      <div class="sa-coordinator-avatar">PH</div>
+      <div class="sa-coordinator-meta">
+        <h3>Paul Hornby</h3>
+        <p>South Australia Operations Coordinator</p>
+      </div>
+    </div>
+    <p class="sa-coordinator-text">Paul helps keep day-to-day operations moving across South Australia, connecting roster communication, local support and follow-through across the wider operations workflow.</p>
+    <ul class="sa-coordinator-points">
+      <li>Coordination and communication</li>
+      <li>Daily operational support</li>
+      <li>Escalation and follow-through</li>
+      <li>Local operations contact</li>
+    </ul>
+  </article>
+  <div class="sa-flow-stage reveal">
+    <h3>South Australia operations flow</h3>
+    <p>A clearer view of how the South Australia operations team works together, with coordination at the centre and support across each stage of delivery.</p>
+    <div class="sa-flow-track" aria-label="South Australia operations workflow">
+      <div class="sa-flow-step"><div class="sa-step-node">01</div><h4>Site need</h4><p>Requests, site needs and operational requirements come in.</p></div>
+      <div class="sa-flow-step"><div class="sa-step-node">02</div><h4>Coordinate</h4><p>Paul coordinates communication, response and next steps.</p></div>
+      <div class="sa-flow-step"><div class="sa-step-node">03</div><h4>Deploy</h4><p>Rostering and site coverage are lined up for delivery.</p></div>
+      <div class="sa-flow-step"><div class="sa-step-node">04</div><h4>Support</h4><p>The team stays connected through site and officer support.</p></div>
+      <div class="sa-flow-step"><div class="sa-step-node">05</div><h4>Escalate</h4><p>Issues are raised quickly when follow-up is needed.</p></div>
+      <div class="sa-flow-step"><div class="sa-step-node">06</div><h4>Follow through</h4><p>Updates, close-out and ongoing coordination continue.</p></div>
+    </div>
+    <div class="sa-mobile-note">On smaller screens the operations flow stacks vertically for easier reading.</div>
+    <div class="sa-team-node-grid" aria-label="South Australia operations team">
+      <article class="sa-team-node reveal" tabindex="0"><div class="sa-team-top"><div class="sa-team-badge">B</div><div><h4>Ben</h4><p>South Australia operations</p></div></div><span class="sa-team-link">Part of the delivery team <b>↗</b></span></article>
+      <article class="sa-team-node reveal" tabindex="0"><div class="sa-team-top"><div class="sa-team-badge">K</div><div><h4>Kayla</h4><p>South Australia operations</p></div></div><span class="sa-team-link">Part of the delivery team <b>↗</b></span></article>
+      <article class="sa-team-node reveal" tabindex="0"><div class="sa-team-top"><div class="sa-team-badge">ER</div><div><h4>Ellen Robson</h4><p>South Australia operations</p></div></div><span class="sa-team-link">Part of the delivery team <b>↗</b></span></article>
+      <article class="sa-team-node reveal" tabindex="0"><div class="sa-team-top"><div class="sa-team-badge">J</div><div><h4>Jackie</h4><p>South Australia operations</p></div></div><span class="sa-team-link">Part of the delivery team <b>↗</b></span></article>
+      <article class="sa-team-node reveal" tabindex="0"><div class="sa-team-top"><div class="sa-team-badge">K</div><div><h4>Kayla</h4><p>South Australia operations</p></div></div><span class="sa-team-link">Part of the delivery team <b>↗</b></span></article>
+      <article class="sa-team-node reveal" tabindex="0"><div class="sa-team-top"><div class="sa-team-badge">L</div><div><h4>Liam</h4><p>South Australia operations</p></div></div><span class="sa-team-link">Part of the delivery team <b>↗</b></span></article>
+      <article class="sa-team-node reveal" tabindex="0"><div class="sa-team-top"><div class="sa-team-badge">CY</div><div><h4>Chloe Yates</h4><p>South Australia operations</p></div></div><span class="sa-team-link">Part of the delivery team <b>↗</b></span></article>
+    </div>
+  </div>
+</div>
 </div>
 <div class="team-state-panel team-state-empty" data-team-panel="vic" hidden><div class="team-empty-visual">VIC</div><div><h3>Victoria operations</h3><p>For local operations enquiries, contact the Nexar Operations team.</p><a class="btn btn-secondary" href="contact.html">Contact Operations <span>→</span></a></div></div>
 <div class="team-state-panel team-state-empty" data-team-panel="nsw" hidden><div class="team-empty-visual">NSW</div><div><h3>New South Wales operations</h3><p>For local operations enquiries, contact the Nexar Operations team.</p><a class="btn btn-secondary" href="contact.html">Contact Operations <span>→</span></a></div></div>
@@ -39,4 +133,46 @@
 <aside id="profileDrawer" class="profile-drawer"><button id="closeProfile" class="close-btn drawer-close" type="button">×</button><div class="profile-visual"><img id="profileImage" alt="Executive profile"></div><div id="profileRole" class="profile-role"></div><h2 id="profileName"></h2><p id="profileSummary"></p><div id="profileFacts" class="profile-facts"></div></aside><button id="backTop" class="back-top" type="button" aria-label="Back to top">↑</button>
 <button id="chatToggle" class="chat-toggle" type="button" aria-label="Open Nexar Assistant"><span class="chat-toggle-spark">✦</span><span class="chat-toggle-label">Ask Nexar</span></button><aside id="chatPanel" class="chat-panel" aria-label="Nexar Assistant"><div class="chat-head"><div><b>Nexar Assistant</b><span>Find the right service, course, team or next step.</span></div><button id="chatClose" class="chat-close" type="button" aria-label="Close Nexar Assistant">×</button></div><div id="chatBody" class="chat-body"><div class="chat-msg">How can I help you today?</div></div><div class="chat-quick"><button data-chat="services">Services</button><button data-chat="risk">Risk Advisory</button><button data-chat="training">Training</button><button data-chat="careers">Careers</button><button data-chat="appointment">Book a meeting</button><button data-chat="team">Our Team</button><button data-chat="documents">Policies &amp; documents</button><button data-chat="locations">Locations</button><button data-chat="linkedin">LinkedIn</button><button data-chat="contact">Contact</button></div><form id="chatForm" class="chat-form"><input id="chatInput" type="text" autocomplete="off" placeholder="Ask about services, training, careers…" aria-label="Ask Nexar Assistant"><button type="submit" aria-label="Send">→</button></form></aside>
 <section class="country-acknowledgement" aria-label="Acknowledgement of Country"><div class="container"><div class="ack-line"></div><div class="ack-grid"><div><span class="ack-kicker">Acknowledgement of Country</span><h2>We acknowledge the Traditional Custodians of Country throughout Australia.</h2></div><p>Nexar Group acknowledges the Traditional Custodians of the lands and waters on which we live, work and operate. We pay our respects to Elders past and present, and recognise the continuing connection of Aboriginal and Torres Strait Islander peoples to Country, culture and community.</p></div></div></section><footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><span class="brand-emblem"></span><span><b>NEXAR</b><small>GROUP</small></span></a><p style="margin-top:18px;max-width:300px">Security, risk, cleaning and training services across Australia.</p></div><div><h4>Explore</h4><a href="about.html">About</a><a href="our-team.html">Our Team</a><a href="services.html">Services</a><a href="training.html">Training Academy</a><a href="careers.html">Careers</a><a href="training.html#learner-documents">Learner Documents</a></div><div><h4>Contact</h4><a href="mailto:operations@nexargroup.com.au">operations@nexargroup.com.au</a><a href="mailto:training@nexargroup.com.au">training@nexargroup.com.au</a><a href="tel:+61399895485">03 9989 5485</a><a href="contact.html#appointment">Book an appointment</a><a href="https://www.linkedin.com/company/nexar-group5/posts/?feedView=all" target="_blank" rel="noopener">Follow on LinkedIn ↗</a></div><div><h4>Credentials</h4><p>RTO No. 45990</p><p>ABN 98 615 511 969</p><p>SA Security Agent: ISL 304007</p></div></div><div class="footer-bottom"><span>© <span id="year"></span> Nexar Group</span><span>Australia owned and operated</span></div></div></footer>
-<script src="site.js"></script><script>document.getElementById('year').textContent=new Date().getFullYear()</script></body></html>
+<script src="site.js"></script><script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+<script>
+(function(){
+  const buttons = Array.from(document.querySelectorAll('[data-team-state]'));
+  const panels = Array.from(document.querySelectorAll('[data-team-panel]'));
+  function openState(state){
+    buttons.forEach(btn=>{
+      const active = btn.dataset.teamState === state;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-expanded', active ? 'true' : 'false');
+    });
+    panels.forEach(panel=>{
+      const active = panel.dataset.teamPanel === state;
+      panel.hidden = !active;
+      panel.classList.toggle('open', active);
+    });
+  }
+  buttons.forEach(btn=>btn.addEventListener('click',()=>{
+    const state = btn.dataset.teamState;
+    const panel = document.querySelector(`[data-team-panel="${state}"]`);
+    const isOpen = panel && !panel.hidden;
+    if(isOpen){
+      btn.classList.remove('active');
+      btn.setAttribute('aria-expanded','false');
+      panel.hidden = true;
+      panel.classList.remove('open');
+      return;
+    }
+    openState(state);
+  }));
+  document.querySelectorAll('.sa-team-node').forEach(card=>{
+    function glow(ev){
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((ev.clientX-r.left)/r.width*100)+'%');
+      card.style.setProperty('--my', ((ev.clientY-r.top)/r.height*100)+'%');
+    }
+    card.addEventListener('mousemove', glow);
+    card.addEventListener('focus', ()=>{card.style.setProperty('--mx','50%');card.style.setProperty('--my','50%');});
+  });
+})();
+</script>
+
+</body></html>
