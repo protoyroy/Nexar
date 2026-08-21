@@ -8,11 +8,11 @@
  $$('.primary-nav a').forEach(a=>a.addEventListener('click',()=>body.classList.remove('menu-open')));
  const themeBtn=$('#themeToggle');const saved=localStorage.getItem('nexar-theme')||'light';body.dataset.theme=saved;const syncTheme=()=>{if(themeBtn)themeBtn.textContent=body.dataset.theme==='dark'?'☀':'☾'};syncTheme();themeBtn?.addEventListener('click',()=>{body.dataset.theme=body.dataset.theme==='dark'?'light':'dark';localStorage.setItem('nexar-theme',body.dataset.theme);syncTheme()});
  if('IntersectionObserver'in window){const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(el=>ro.observe(el));
- const co=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,target=+el.dataset.counter||0,duration=1450,start=performance.now(),suffix=el.dataset.suffix||'';const tick=n=>{const p=Math.min(1,(n-start)/duration),v=Math.round(target*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('en-AU')+suffix;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);co.unobserve(el)}),{threshold:.55});$$('[data-counter]').forEach(el=>co.observe(el));}else{$$('.reveal').forEach(el=>el.classList.add('in'))}
+ const co=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,target=+el.dataset.counter||0,duration=1450,start=performance.now(),suffix=el.dataset.suffix||'';const tick=n=>{const p=Math.min(1,(n-start)/duration),v=Math.round(target*(1-Math.pow(1-p,3)));el.textContent=((target>=1900&&target<=2100)?String(v):v.toLocaleString('en-AU'))+suffix;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);co.unobserve(el)}),{threshold:.55});$$('[data-counter]').forEach(el=>co.observe(el));}else{$$('.reveal').forEach(el=>el.classList.add('in'))}
  // 3D hover cards
  if(matchMedia('(pointer:fine)').matches&&!reduce.matches){$$('[data-tilt]').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(900px) rotateX(${-y*6}deg) rotateY(${x*7}deg) translateY(-5px)`});card.addEventListener('pointerleave',()=>card.style.transform='')})}
  // Parallax backgrounds
- if(!reduce.matches){addEventListener('scroll',()=>{$$('.hero-bg').forEach(bg=>{bg.style.backgroundPosition=`center calc(50% + ${scrollY*.035}px)`})},{passive:true})}
+ if(!reduce.matches){addEventListener('scroll',()=>{$$('.hero-bg:not(.services-static-bg)').forEach(bg=>{bg.style.backgroundPosition=`center calc(50% + ${scrollY*.035}px)`})},{passive:true})}
  // partner carousel: auto motion + manual arrows/drag/touch/trackpad
  const partnerViewport=$('#partnerViewport'),partnerTrack=$('#partnerTrack');
  let partnerAutoFrame=0,partnerPausedUntil=0,dragging=false,dragStartX=0,dragStartScroll=0;
@@ -107,7 +107,7 @@
  regionApply?.addEventListener('click',()=>openCareerApply(activeRegion));
  $$('[data-open-career-apply]').forEach(btn=>btn.addEventListener('click',()=>openCareerApply(btn.dataset.openCareerApply||'')));
  const appointmentModal=$('#appointmentModal'),appointmentRegion=$('#appointmentRegion'),appointmentTitle=$('#appointmentTitle'),appointmentEyebrow=$('#appointmentEyebrow'),regionAppointment=$('#regionAppointment');
- const appointmentForm=$('#appointmentForm'),appointmentAudience=$('#appointmentAudience'),appointmentAudienceOtherField=$('#appointmentAudienceOtherField'),appointmentType=$('#appointmentType'),appointmentTypeOtherField=$('#appointmentTypeOtherField'),appointmentDate=$('#appointmentDate'),appointmentTimeOtherField=$('#appointmentTimeOtherField');
+ const appointmentForm=$('#appointmentForm'),appointmentAudience=$('#appointmentAudience'),appointmentAudienceOtherField=$('#appointmentAudienceOtherField'),appointmentType=$('#appointmentType'),appointmentTypeOtherField=$('#appointmentTypeOtherField'),appointmentDate=$('#appointmentDate'),appointmentDateNative=$('#appointmentDateNative'),appointmentDatePickerButton=$('#appointmentDatePickerButton'),appointmentTimeOtherField=$('#appointmentTimeOtherField');
  const syncAppointmentFields=()=>{
    if(appointmentAudienceOtherField)appointmentAudienceOtherField.hidden=appointmentAudience?.value!=='Other';
    if(appointmentTypeOtherField)appointmentTypeOtherField.hidden=appointmentType?.value!=='Other';
@@ -134,6 +134,15 @@
  appointmentType?.addEventListener('change',syncAppointmentFields);
  appointmentForm?.querySelectorAll('input[name="timeWindow"]').forEach(el=>el.addEventListener('change',syncAppointmentFields));
  appointmentDate?.addEventListener('input',formatAppointmentDate);
+ const nativeToDisplay=value=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value||'');return m?`${m[3]}/${m[2]}/${m[1]}`:''};
+ const displayToNative=value=>{const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value||'');return m?`${m[3]}-${m[2]}-${m[1]}`:''};
+ const syncNativeDate=()=>{if(!appointmentDateNative||!appointmentDate)return;const native=displayToNative(appointmentDate.value);if(native)appointmentDateNative.value=native};
+ const setDatePickerMinimum=()=>{if(!appointmentDateNative)return;const d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');appointmentDateNative.min=`${y}-${m}-${day}`};
+ const openDatePicker=()=>{if(!appointmentDateNative)return;syncNativeDate();setDatePickerMinimum();if(typeof appointmentDateNative.showPicker==='function'){try{appointmentDateNative.showPicker();return}catch(_){}}appointmentDateNative.focus();appointmentDateNative.click();};
+ appointmentDate?.addEventListener('blur',syncNativeDate);
+ appointmentDatePickerButton?.addEventListener('click',openDatePicker);
+ appointmentDateNative?.addEventListener('change',()=>{if(!appointmentDateNative.value||!appointmentDate)return;appointmentDate.value=nativeToDisplay(appointmentDateNative.value);appointmentDate.dispatchEvent(new Event('input',{bubbles:true}));appointmentDate.focus();});
+ setDatePickerMinimum();
  syncAppointmentFields();
 
  const openAppointment=(generic=false)=>{
@@ -197,6 +206,7 @@
    }catch(_){}
    $('#appointmentStatus').textContent=`Thanks ${name}. Your appointment request for ${date} (${displayTime}) has been recorded.`;
    e.currentTarget.reset();
+   if(appointmentDateNative)appointmentDateNative.value='';
    syncAppointmentFields();
  });
 $$('[data-career-interest-close]',interestModal||document).forEach(el=>el.addEventListener('click',()=>{interestModal?.classList.remove('open');interestModal?.setAttribute('aria-hidden','true');document.body.classList.remove('career-apply-open')}));interestModal?.addEventListener('click',e=>{if(e.target===interestModal){interestModal.classList.remove('open');interestModal.setAttribute('aria-hidden','true');document.body.classList.remove('career-apply-open')}});
@@ -232,4 +242,121 @@ $$('[data-career-interest-close]',interestModal||document).forEach(el=>el.addEve
  const hashOpen=()=>{if(location.hash==='#first-aid'||location.hash==='#firstAidDetails')setOpen(true,{scroll:false})};
  hashOpen();
  addEventListener('hashchange',hashOpen);
+})();
+
+// Cinematic experience layer — progressive enhancement only.
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('cinematic-ready');
+
+  // Very short branded entrance; removed immediately after animation.
+  if(!reduce && !sessionStorage.getItem('nexar-cinematic-intro')){
+    const intro=document.createElement('div');
+    intro.className='cinematic-intro';
+    intro.setAttribute('aria-hidden','true');
+    document.body.appendChild(intro);
+    sessionStorage.setItem('nexar-cinematic-intro','1');
+    setTimeout(()=>intro.remove(),850);
+  }
+
+  // Soft pointer aura and local light tracking on premium surfaces.
+  if(!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches){
+    const aura=document.createElement('div');
+    aura.className='cinematic-aura';
+    aura.setAttribute('aria-hidden','true');
+    document.body.appendChild(aura);
+    let raf=0,x=-500,y=-500;
+    addEventListener('pointermove',e=>{
+      x=e.clientX;y=e.clientY;document.body.classList.add('cinematic-pointer');
+      if(!raf)raf=requestAnimationFrame(()=>{aura.style.transform=`translate3d(${x-180}px,${y-180}px,0)`;raf=0});
+    },{passive:true});
+    document.documentElement.addEventListener('mouseleave',()=>document.body.classList.remove('cinematic-pointer'));
+
+    const lightTargets=document.querySelectorAll('.service-card,.city-card,.team-card,.course-card,.value-card,.career-benefit-card,.partner-wall-card,.testimonial-card,.document-card,.contact-card');
+    lightTargets.forEach(el=>el.addEventListener('pointermove',e=>{
+      const r=el.getBoundingClientRect();
+      el.style.setProperty('--cinema-x',`${e.clientX-r.left}px`);
+      el.style.setProperty('--cinema-y',`${e.clientY-r.top}px`);
+    },{passive:true}));
+  }
+
+  // Stagger grids without altering HTML structure.
+  const gridSelectors=['.service-grid','.team-grid','.value-grid','.city-grid','.career-benefit-grid','.partner-wall','.document-grid','.training-path-grid','.sa-team-node-grid'];
+  gridSelectors.forEach(sel=>document.querySelectorAll(sel).forEach(el=>el.classList.add('cinematic-stagger')));
+
+  // Gentle hero depth that follows viewport scroll but keeps existing parallax intact.
+  if(!reduce){
+    const scenes=[...document.querySelectorAll('.hero-scene,.hero-network-card')];
+    if(scenes.length){
+      let ticking=false;
+      const depth=()=>{
+        scenes.forEach(scene=>{
+          const rect=scene.getBoundingClientRect();
+          if(rect.bottom<0||rect.top>innerHeight)return;
+          const p=(rect.top+rect.height/2-innerHeight/2)/innerHeight;
+          scene.style.transform=`translate3d(0,${p*-9}px,0)`;
+        });
+        ticking=false;
+      };
+      addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(depth);ticking=true}},{passive:true});
+      depth();
+    }
+  }
+})();
+
+
+// Final cinematic choreography — progressive enhancement, accessible and responsive.
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('cinema-hero-ready');
+
+  // Scene-level scroll choreography across every page.
+  const scenes=[...document.querySelectorAll('main > section:not(.hero), main > .section')];
+  scenes.forEach(scene=>scene.classList.add('motion-scene'));
+  if('IntersectionObserver' in window){
+    const sceneObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.classList.add('motion-in');sceneObserver.unobserve(entry.target)}
+      });
+    },{threshold:.11,rootMargin:'0px 0px -7% 0px'});
+    scenes.forEach(scene=>sceneObserver.observe(scene));
+  }else scenes.forEach(scene=>scene.classList.add('motion-in'));
+
+  // Slow photographic reveal on substantial image frames, not tiny icons/logos.
+  const mediaSelectors=['.service-card-media','.training-story-media','.about-process-media','.career-hero-media','.value-media','.image-panel','.story-media','.team-avatar','.city-card-media'];
+  const medias=[...document.querySelectorAll(mediaSelectors.join(','))].filter(el=>el.querySelector('img'));
+  medias.forEach(el=>el.classList.add('motion-media'));
+  if('IntersectionObserver' in window){
+    const mediaObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('motion-media-in');mediaObserver.unobserve(entry.target)}
+    }),{threshold:.18});
+    medias.forEach(el=>mediaObserver.observe(el));
+  }else medias.forEach(el=>el.classList.add('motion-media-in'));
+
+  // Apply the polished edge-light treatment only to true interactive cards.
+  const cardSelectors=['.service-card','.course-card','.team-card','.value-card','.city-card','.career-benefit-card','.partner-wall-card','.testimonial-card','.document-card','.contact-card','.team-state-btn','.sa-team-profile-card','.training-path-card'];
+  document.querySelectorAll(cardSelectors.join(',')).forEach(el=>el.classList.add('cinema-card'));
+
+  // Glint inside existing buttons, without changing labels or navigation.
+  document.querySelectorAll('.btn').forEach(btn=>{
+    if(!btn.querySelector('.cinema-btn-glint')){
+      const glint=document.createElement('span');glint.className='cinema-btn-glint';glint.setAttribute('aria-hidden','true');btn.appendChild(glint);
+    }
+  });
+
+  // Let stats settle as one shot after the hero arrives.
+  if(!reduce)setTimeout(()=>document.querySelectorAll('.stats-row .stat').forEach(s=>s.classList.add('cinema-stat')),520);
+
+  // Lightweight internal-page cut. Modified clicks/new tabs/downloads are untouched.
+  if(!reduce){
+    const cut=document.createElement('div');cut.className='page-cut';cut.setAttribute('aria-hidden','true');document.body.appendChild(cut);
+    document.addEventListener('click',e=>{
+      const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      if(a.target==='_blank'||a.hasAttribute('download'))return;
+      const url=new URL(a.href,location.href);
+      if(url.origin!==location.origin||url.pathname===location.pathname&&url.hash)return;
+      e.preventDefault();cut.classList.add('is-leaving');setTimeout(()=>location.href=url.href,300);
+    });
+    addEventListener('pageshow',()=>cut.classList.remove('is-leaving'));
+  }
 })();

@@ -1,14 +1,11 @@
-# Nexar Cinematic Website Concept
+# Nexar Group — Cinematic Final Build
 
-Open `index.html` to start.
+Complete static website package for GitHub Pages.
 
-Pages included:
-- Home
-- About
-- Services
-- Training Academy
-- Careers
-- Adelaide Careers / Application
-- Contact
+Includes the full existing site, assets, social share preview, responsive light/dark themes, interactive careers/training/contact experiences, the South Australia animated operations lifecycle, and the final cinematic motion/depth pass.
 
-Features include animated counters, 3D hover cards, parallax hero motion, light/dark mode, animated city career cards, executive profile drawer, testimonial submission, cinematic video, floating assistant and working back-to-top control.
+## Run locally
+Open `index.html` directly or serve the folder with any static web server.
+
+## GitHub Pages
+Replace the files in the repository root with the contents of this folder, then commit and push.

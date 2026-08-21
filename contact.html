@@ -74,7 +74,7 @@
       <label class="field"><span>Name</span><input name="name" required></label>
       <label class="field"><span>Email</span><input name="email" type="email" required></label>
       <label class="field"><span>Phone</span><input name="phone" type="tel"></label>
-      <label class="field"><span>Preferred date <small>DD/MM/YYYY</small></span><input name="date" id="appointmentDate" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off" required></label>
+      <label class="field"><span>Preferred date <small>DD/MM/YYYY</small></span><span class="date-picker-wrap"><input name="date" id="appointmentDate" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off" required aria-describedby="appointmentDateHint"><button class="date-picker-button" id="appointmentDatePickerButton" type="button" aria-label="Choose preferred date from calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path d="M8 13h2M12 13h2M16 13h1M8 16h2M12 16h2"/></svg></button><input class="date-native-picker" id="appointmentDateNative" type="date" tabindex="-1" aria-hidden="true"></span><small class="date-picker-hint" id="appointmentDateHint">Type DD/MM/YYYY or choose from the calendar.</small></label>
       <label class="field"><span>Meeting preference</span>
         <select name="meetingMode">
           <option>Phone call</option>
