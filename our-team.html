@@ -136,41 +136,14 @@
 <script src="site.js"></script><script>document.getElementById('year').textContent=new Date().getFullYear()</script>
 <script>
 (function(){
-  const buttons = Array.from(document.querySelectorAll('[data-team-state]'));
-  const panels = Array.from(document.querySelectorAll('[data-team-panel]'));
-  function openState(state){
-    buttons.forEach(btn=>{
-      const active = btn.dataset.teamState === state;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-expanded', active ? 'true' : 'false');
-    });
-    panels.forEach(panel=>{
-      const active = panel.dataset.teamPanel === state;
-      panel.hidden = !active;
-      panel.classList.toggle('open', active);
-    });
-  }
-  buttons.forEach(btn=>btn.addEventListener('click',()=>{
-    const state = btn.dataset.teamState;
-    const panel = document.querySelector(`[data-team-panel="${state}"]`);
-    const isOpen = panel && !panel.hidden;
-    if(isOpen){
-      btn.classList.remove('active');
-      btn.setAttribute('aria-expanded','false');
-      panel.hidden = true;
-      panel.classList.remove('open');
-      return;
-    }
-    openState(state);
-  }));
   document.querySelectorAll('.sa-team-node').forEach(card=>{
-    function glow(ev){
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', ((ev.clientX-r.left)/r.width*100)+'%');
-      card.style.setProperty('--my', ((ev.clientY-r.top)/r.height*100)+'%');
-    }
-    card.addEventListener('mousemove', glow);
-    card.addEventListener('focus', ()=>{card.style.setProperty('--mx','50%');card.style.setProperty('--my','50%');});
+    const glow=ev=>{
+      const r=card.getBoundingClientRect();
+      card.style.setProperty('--mx',((ev.clientX-r.left)/r.width*100)+'%');
+      card.style.setProperty('--my',((ev.clientY-r.top)/r.height*100)+'%');
+    };
+    card.addEventListener('mousemove',glow);
+    card.addEventListener('focus',()=>{card.style.setProperty('--mx','50%');card.style.setProperty('--my','50%');});
   });
 })();
 </script>
