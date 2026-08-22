@@ -360,3 +360,226 @@ $$('[data-career-interest-close]',interestModal||document).forEach(el=>el.addEve
     addEventListener('pageshow',()=>cut.classList.remove('is-leaving'));
   }
 })();
+
+// V22 South Australia operations team experience
+(()=>{
+  const stage=document.querySelector('.sa-dispatch-stage');
+  if(!stage)return;
+  const people=[...stage.querySelectorAll('[data-dispatch-person]')].filter(el=>el.classList.contains('sa-dispatch-person'));
+  const focusName=document.getElementById('saFocusName');
+  const names={ben:'Ben',kayla:'Kayla',ellen:'Ellen Robson',jackie:'Jackie',liam:'Liam',chloe:'Chloe Yates',paul:'Paul Hornby'};
+  let activeIndex=0,timer=null,paused=false;
+  const activate=(key,{manual=false}={})=>{
+    stage.dataset.activePerson=key;
+    people.forEach(el=>el.classList.toggle('active',el.dataset.dispatchPerson===key));
+    if(focusName)focusName.textContent=names[key]||key;
+    stage.classList.remove('is-cycling');
+    void stage.offsetWidth;
+    stage.classList.add('is-cycling');
+    activeIndex=Math.max(0,people.findIndex(el=>el.dataset.dispatchPerson===key));
+    if(manual){paused=true;clearTimeout(timer);timer=setTimeout(()=>{paused=false;schedule()},5200)}
+  };
+  const schedule=()=>{
+    clearTimeout(timer);
+    timer=setTimeout(()=>{
+      if(paused)return;
+      activeIndex=(activeIndex+1)%people.length;
+      activate(people[activeIndex].dataset.dispatchPerson);
+      schedule();
+    },2600);
+  };
+  people.forEach(el=>{
+    el.addEventListener('mouseenter',()=>activate(el.dataset.dispatchPerson,{manual:true}));
+    el.addEventListener('focus',()=>activate(el.dataset.dispatchPerson,{manual:true}));
+    el.addEventListener('click',()=>activate(el.dataset.dispatchPerson,{manual:true}));
+  });
+  const coordinator=stage.querySelector('[data-dispatch-person="paul"]');
+  coordinator?.addEventListener('mouseenter',()=>activate('paul',{manual:true}));
+  coordinator?.addEventListener('focus',()=>activate('paul',{manual:true}));
+  const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){schedule();observer.disconnect()}})
+  },{threshold:.28}):null;
+  if(observer)observer.observe(stage);else schedule();
+})();
+
+// V23 — South Australia map operations interactions
+(()=>{
+  const scene=document.querySelector('.sa-map-scene');
+  if(!scene)return;
+  const people=[...scene.querySelectorAll('[data-sa-person]')];
+  const staff=[...scene.querySelectorAll('.sa-map-person')];
+  const routeKeys=['ben','kayla','ellen','jackie','liam','chloe'];
+  let cycleIndex=0,cycleTimer=null,manualTimer=null;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const setRoute=(key='')=>{
+    scene.dataset.saRoute=key;
+    staff.forEach(el=>el.classList.toggle('is-active',el.dataset.saPerson===key));
+  };
+  const startCycle=()=>{
+    if(reduce||cycleTimer)return;
+    cycleTimer=setInterval(()=>{
+      setRoute(routeKeys[cycleIndex%routeKeys.length]);
+      cycleIndex++;
+    },2600);
+  };
+  const pauseForInteraction=(key)=>{
+    if(cycleTimer){clearInterval(cycleTimer);cycleTimer=null}
+    clearTimeout(manualTimer);
+    setRoute(key);
+    manualTimer=setTimeout(()=>{setRoute('');startCycle()},4200);
+  };
+
+  people.forEach(el=>{
+    const key=el.dataset.saPerson;
+    el.addEventListener('mouseenter',()=>pauseForInteraction(key));
+    el.addEventListener('focus',()=>pauseForInteraction(key));
+    el.addEventListener('click',()=>pauseForInteraction(key));
+  });
+
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){scene.classList.add('is-live');setTimeout(startCycle,1700);observer.disconnect()}
+      });
+    },{threshold:.24});
+    observer.observe(scene);
+  }else{scene.classList.add('is-live');startCycle()}
+})();
+
+// V24 — South Australia command map interactions
+(()=>{
+  const stage=document.querySelector('.sa-command-stage');
+  if(!stage)return;
+  const people=[...stage.querySelectorAll('[data-sa-command-person]')];
+  const members=[...stage.querySelectorAll('.sa-command-member')];
+  const keys=['ben','ellen','jackie','liam','kayla','chloe'];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer=null,manualTimer=null,index=0;
+  const setRoute=(key='')=>{
+    stage.dataset.saCommandRoute=key;
+    members.forEach(el=>el.classList.toggle('is-active',el.dataset.saCommandPerson===key));
+  };
+  const startCycle=()=>{
+    if(reduce||timer)return;
+    timer=setInterval(()=>{setRoute(keys[index%keys.length]);index++},2500);
+  };
+  const focusRoute=(key)=>{
+    if(timer){clearInterval(timer);timer=null}
+    clearTimeout(manualTimer);
+    setRoute(key);
+    manualTimer=setTimeout(()=>{setRoute('');startCycle()},4200);
+  };
+  people.forEach(el=>{
+    const key=el.dataset.saCommandPerson;
+    ['mouseenter','focus','click'].forEach(evt=>el.addEventListener(evt,()=>focusRoute(key)));
+  });
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){stage.classList.add('is-live');setTimeout(startCycle,1800);observer.disconnect()}
+    }),{threshold:.22});
+    observer.observe(stage);
+  }else{stage.classList.add('is-live');startCycle()}
+})();
+
+
+// V29 — clean Adelaide-to-team network: one trunk, one rail, tidy short branches
+(()=>{
+  const stage=document.querySelector('.sa-command-stage-v26');
+  const svg=stage?.querySelector('.sa-team-branch-overlay');
+  const group=svg?.querySelector('.sa-team-branch-paths');
+  const hub=stage?.querySelector('.sa-command-hub');
+  const origin=stage?.querySelector('.sa-adelaide-origin');
+  if(!stage||!svg||!group||!hub||!origin)return;
+
+  // Paul and National Operations are leadership cards. The map network now connects
+  // only the local South Australia operations team so the diagram stays readable.
+  const targets=[...stage.querySelectorAll('.sa-command-member[data-sa-command-person]')];
+  const NS='http://www.w3.org/2000/svg';
+  const make=(name,attrs={})=>{
+    const el=document.createElementNS(NS,name);
+    for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+    return el;
+  };
+
+  const draw=()=>{
+    const sr=stage.getBoundingClientRect();
+    if(!sr.width||!sr.height||stage.closest('[hidden]'))return;
+    svg.setAttribute('viewBox',`0 0 ${sr.width} ${sr.height}`);
+    svg.setAttribute('preserveAspectRatio','none');
+    group.innerHTML='';
+
+    const hr=hub.getBoundingClientRect();
+    const orr=origin.getBoundingClientRect();
+    const sx=orr.left-sr.left+orr.width*.5;
+    const sy=orr.top-sr.top+orr.height*.5;
+    const hubJoinX=hr.left-sr.left+18;
+    const hubJoinY=hr.top-sr.top+18;
+
+    const points=targets.map(target=>{
+      const tr=target.getBoundingClientRect();
+      return {
+        key:target.dataset.saCommandPerson,
+        ex:tr.left-sr.left-7,
+        ey:tr.top-sr.top+tr.height*.5
+      };
+    }).sort((a,b)=>a.ey-b.ey);
+    if(!points.length)return;
+
+    // Keep the distribution rail just outside the team cards and away from the map.
+    const nearestCardX=Math.min(...points.map(p=>p.ex));
+    const railX=Math.max(sx+72,nearestCardX-34);
+    const firstY=points[0].ey;
+    const lastY=points[points.length-1].ey;
+    const joinY=Math.max(firstY+6,Math.min(lastY-6,sy));
+
+    // Mark Adelaide as the clear source of the network.
+    group.appendChild(make('circle',{cx:sx,cy:sy,r:'6.4',class:'sa-network-root-dot'}));
+    group.appendChild(make('circle',{cx:sx,cy:sy,r:'14',class:'sa-network-root-ring'}));
+
+    // Short local tie from the Adelaide point into the hub card, then the clean team trunk.
+    group.appendChild(make('path',{
+      d:`M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${(sx-2).toFixed(1)} ${(sy+16).toFixed(1)}, ${(hubJoinX-22).toFixed(1)} ${(hubJoinY+2).toFixed(1)}, ${hubJoinX.toFixed(1)} ${hubJoinY.toFixed(1)}`,
+      class:'sa-network-trunk'
+    }));
+
+    const trunk=make('path',{
+      d:`M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${(sx+34).toFixed(1)} ${(sy-2).toFixed(1)}, ${(railX-34).toFixed(1)} ${joinY.toFixed(1)}, ${railX.toFixed(1)} ${joinY.toFixed(1)}`,
+      class:'sa-network-trunk'
+    });
+    group.appendChild(trunk);
+
+    // A single vertical rail replaces the previous bundle of crossing curves.
+    group.appendChild(make('path',{
+      d:`M ${railX.toFixed(1)} ${firstY.toFixed(1)} L ${railX.toFixed(1)} ${lastY.toFixed(1)}`,
+      class:'sa-network-rail'
+    }));
+
+    points.forEach(({key,ex,ey})=>{
+      const bend=Math.min(14,Math.max(7,(ex-railX)*.35));
+      group.appendChild(make('path',{
+        d:`M ${railX.toFixed(1)} ${ey.toFixed(1)} C ${(railX+bend).toFixed(1)} ${ey.toFixed(1)}, ${(ex-bend).toFixed(1)} ${ey.toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`,
+        class:'sa-team-branch',
+        'data-key':key
+      }));
+      group.appendChild(make('circle',{
+        cx:railX,cy:ey,r:'3.2',class:'sa-network-junction','data-key':key
+      }));
+      group.appendChild(make('circle',{
+        cx:ex,cy:ey,r:'4.3',class:'sa-team-branch-dot','data-key':key
+      }));
+    });
+  };
+
+  let raf=0;
+  const schedule=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};
+  addEventListener('resize',schedule,{passive:true});
+  addEventListener('load',schedule,{once:true});
+  if('ResizeObserver' in window)new ResizeObserver(schedule).observe(stage);
+  const panel=stage.closest('[data-team-panel="sa"]');
+  if(panel && 'MutationObserver' in window){
+    new MutationObserver(schedule).observe(panel,{attributes:true,attributeFilter:['hidden']});
+  }
+  setTimeout(draw,120);
+  setTimeout(draw,700);
+})();
